@@ -5,13 +5,13 @@ import tensorflow as tf
 import matplotlib.pyplot as plt
 from patchify import patchify
 from PIL import Image
-import segmentation_models_pytorch as smp
+# import segmentation_models_pytorch as smp
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from tensorflow import keras
 from tensorflow.keras.layers import Input, Conv2D, MaxPooling2D, Conv2DTranspose, concatenate # type: ignore
 from tensorflow.keras import Model # type: ignore
 
-root_directory = r'C:\DHANDA\Aerial-Semantic-Segmentation\Semantic segmentation dataset'
+root_directory = r"D:\Download\Github_test\U-Net_test"
 
 patch_size = 256
 #____________________________________________________________________________
@@ -261,13 +261,13 @@ class_weights = dict(zip(range(n_classes), weights))
 history1 = model.fit(X_train, y_train, 
                     batch_size = 16, 
                     verbose=1, 
-                    epochs=10#0, 
+                    epochs=10, 
                     validation_data=(X_test, y_test), 
                     shuffle=False)
-try:
-    from simple_multi_unet_model import multi_unet_model, jacard_coef
-except ImportError:
-    print("Error: Could not import simple_multi_unet_model")
-    print("Current directory:", os.getcwd())
-    print("Available files:", os.listdir())
+# try:
+#     from simple_multi_unet_model import multi_unet_model, jacard_coef
+# except ImportError:
+#     print("Error: Could not import simple_multi_unet_model")
+#     print("Current directory:", os.getcwd())
+#     print("Available files:", os.listdir())
 
